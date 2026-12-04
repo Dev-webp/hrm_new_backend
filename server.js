@@ -55,7 +55,6 @@ import screenTimeRoutes from "./routes/screenTimeRoutes.js";
 import { initSocket } from "./socketManager.js";
 import { startBirthdayScheduler } from "./services/birthdayService.js";
 import { startTaskReminderScheduler } from "./services/taskReminderService.js";
-import { ensureLifecycleSchema } from "./services/lifecycleSchema.js";
 
 
 const app = express();
@@ -243,18 +242,7 @@ setInterval(() => {
 
 const PORT = process.env.PORT || 5000;
 
-async function startServer() {
-  try {
-    await ensureLifecycleSchema();
-    console.log("[LIFECYCLE_SCHEMA_READY] Onboarding/offboarding schema is ready");
-  } catch (error) {
-    console.error("[LIFECYCLE_SCHEMA_INIT_FAILED]", {
-      message: error.message,
-      code: error.code,
-      stack: error.stack,
-    });
-  }
-
+function startServer() {
   httpServer.listen(PORT, () => {
     console.log(`[SERVER_READY] Server running on http://localhost:${PORT}`);
   });
