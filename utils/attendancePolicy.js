@@ -583,6 +583,14 @@ export function classifyDayPolicy({
     flags.push("less_than_4_net_hours");
   }
 
+  // Checkout before office end (7:00 PM) caps attendance at Half Day,
+  // even when 9+ gross hours were worked.
+  if (baseBucket === "full_day" && outSec !== null && outSec < T_OFFICE_END) {
+    baseBucket = "half_day";
+    reason = "Checkout before 7:00 PM - marked as half day";
+    flags.push("early_checkout_half_day");
+  }
+
   if (totalBreakMinutes > MAX_BREAK_MINUTES) {
     flags.push("break_exceeded");
     return result("half_day", "Break limit exceeded - attendance marked as half day", netHours, flags, {
