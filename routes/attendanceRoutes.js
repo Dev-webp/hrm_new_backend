@@ -131,7 +131,10 @@ export async function syncInvoiceBreakStatus(email, isOnline) {
 
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "x-unified-integration-key": process.env.UNIFIED_INTEGRATION_SECRET,
+      },
       body: JSON.stringify({ email }),
     });
 
